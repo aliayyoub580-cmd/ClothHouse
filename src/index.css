@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-dark-text font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    background: rgba(255, 253, 249, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(224, 207, 192, 0.7);
+    border-radius: 1rem;
+  }
+
+  /* Primary Button */
+  .btn-gold {
+    @apply bg-brown text-cream font-sans font-medium px-6 py-3 rounded-full shadow-card
+           transition-all duration-300 hover:bg-brown-dark hover:shadow-luxury active:scale-95;
+  }
+
+  .btn-outline-gold {
+    @apply border border-brown text-brown bg-transparent font-sans font-medium px-6 py-3 rounded-full
+           transition-all duration-300 hover:bg-brown hover:text-cream;
+  }
+
+  /* Legacy btn aliases used in OrderSuccess / other pages */
+  .btn-primary {
+    @apply bg-brown text-cream font-sans font-semibold px-6 py-3 rounded-full shadow-card
+           transition-all duration-300 hover:bg-brown-dark active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-border text-dark-text bg-white font-sans font-medium px-6 py-3 rounded-full
+           transition-all duration-300 hover:border-brown hover:text-brown;
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-card border border-border/60
+           transition-all duration-300 hover:-translate-y-1.5 hover:shadow-luxury hover:border-gold/30;
+  }
+
+  /* Section Titles */
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl text-dark-text font-medium;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-xs tracking-[0.22em] uppercase text-gold-dark;
+  }
+
+  /* Divider */
+  .gold-divider {
+    @apply w-14 h-px bg-gold mx-auto my-4;
+  }
+
+  /* Input */
+  .luxury-input {
+    @apply w-full border border-border rounded-lg px-4 py-3 bg-white
+           focus:outline-none focus:border-brown focus:ring-2 focus:ring-brown/10
+           font-sans text-dark-text placeholder-dark-text/35 transition-all duration-200;
+  }
+
+  /* Badges */
+  .badge-gold {
+    @apply text-xs font-sans font-medium px-3 py-1 rounded-full bg-brown text-cream;
+  }
+
+  .badge-pink {
+    @apply text-xs font-sans font-medium px-3 py-1 rounded-full bg-rose text-brown;
+  }
+
+  /* Admin Sidebar */
+  .admin-sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-sans
+           text-gray-400 hover:text-amber-200 hover:bg-amber-900/20 transition-all duration-200 cursor-pointer;
+  }
+
+  .admin-sidebar-item.active {
+    @apply text-white bg-amber-800;
+  }
+
+  /* Announcement ticker */
+  .announcement-ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAF6F1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4A96A;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6B4C35;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet-active {
+  background: #6B4C35 !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #6B4C35 !important;
+}
+
+/* React Quill */
+.ql-toolbar {
+  border-color: #E0CFC0 !important;
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.ql-container {
+  border-color: #E0CFC0 !important;
+  border-radius: 0 0 0.5rem 0.5rem !important;
+  font-family: 'Jost', sans-serif !important;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
