@@ -180,6 +180,28 @@ npm start
 
 Set production environment variables through the hosting provider rather than committing them to Git.
 
+## Vercel Services deployment
+
+The repository is configured as one Vercel project containing two Services:
+
+- `frontend`: Vite, rooted at the repository root, publicly routed at `/`
+- `backend`: Express, rooted at `backend`, publicly routed at `/api`
+
+In the Vercel project settings, select **Services** as the project framework. The root `vercel.json` builds both services together, sends `/api/*` to Express without stripping the `/api` prefix, sends all other traffic to Vite, and preserves React Router deep links with an SPA fallback.
+
+Configure these variables in Vercel for Production, Preview, and Development as appropriate:
+
+| Variable | Used by | Required |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | Frontend build | Yes |
+| `VITE_SUPABASE_ANON_KEY` | Frontend build | Yes |
+| `SUPABASE_URL` | Backend runtime | Yes |
+| `SUPABASE_SERVICE_ROLE_KEY` | Backend runtime | Yes |
+| `JWT_SECRET` | Backend runtime | Yes |
+| `FRONTEND_URL` | Backend CORS | Optional for same-origin Services; set to the production origin when needed |
+
+Do not set `PORT` on Vercel; the Express service is invoked by Vercel. Relative frontend URLs such as `/api/products` work unchanged in local development and production. The existing Vite proxy continues to send them to `http://localhost:5000` during `npm run dev`.
+
 ## Main routes
 
 | Route | Purpose |
